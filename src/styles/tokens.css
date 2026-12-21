@@ -1,0 +1,79 @@
+/* ============================================================================
+   TOKENS — the ONLY file in the repo that holds colour literals.
+   Every hex below is a measured pixel cluster mean from the supplied assets
+   (8-level-per-channel bins; sampled with an alpha>=250 gate on the RGBA logo).
+
+   brand/LOGO TETSUYA PNG...png   IHDR colortype 6 (RGBA), 2000x2000, 8-bit.
+     alpha histogram (8 bins low->high): 44264 108 97 103 108 127 127 20602 (of 65536 @256px)
+     43642 pure-black pixels carry alpha<255 -> every resize is premultiplied.
+     dominant opaque clusters: #02324e 25.5%, #044d6d 11.2%, #011a2f 9.6%, #02233a 8.6%,
+                               #076e8e 5.6%, #4eeff8 4.8%, #0991ad 4.2%, #0cb3cb 3.9%
+     brightest exact opaque pixel: #7dffff
+   brand/LOGO TETSUYA PNG.png and the .jpeg twin are colortype 2 (opaque RGB), same artwork.
+   reference/SAMPUL TETSUYA JPG   (1500x500, opaque): #010131 36.6%, #07014d 26.8%, #12016f 12.3%,
+                               magenta accents #f728ab / #cf0aae, violet #6f03cd.
+   reference/TETSUYA 1..6         (1600x900, opaque): #010350 17.7%, #00036b 16.1%, #1107cc 4.9%,
+                               #4e04f8 4.3%, #6d07fa 1.9%; headline text pixels #78d0f8.
+   ============================================================================ */
+:root {
+  /* ground — cover + slide backgrounds */
+  --c-void: #010131;
+  --c-night: #07014d;
+  --c-ink: #010350;
+  --c-deep: #00036b;
+  /* energy — slide skyline glow */
+  --c-indigo: #1107cc;
+  --c-violet: #4e04f8;
+  --c-violet-hi: #6d07fa;
+  --c-magenta: #f728ab;
+  --c-magenta-deep: #cf0aae;
+  /* figure — logo asset */
+  --c-cyan: #4eeff8;
+  --c-cyan-hi: #7dffff;
+  --c-cyan-mid: #0cb3cb;
+  --c-teal: #076e8e;
+  --c-teal-deep: #044d6d;
+  --c-teal-ink: #02324e;
+  --c-teal-void: #011a2f;
+  /* type — slide headline pixels */
+  --c-text: #78d0f8;
+
+  /* semantic layer (no literals below this line except non-colour values) */
+  --color-bg: var(--c-void);
+  --color-raise: var(--c-night);
+  --color-panel-a: var(--c-night);
+  --color-panel-b: var(--c-ink);
+  --color-accent: var(--c-cyan);
+  --color-accent-hi: var(--c-cyan-hi);
+  --color-up: var(--c-cyan);
+  --color-down: var(--c-magenta);
+  --color-text: var(--c-text);
+  --color-strong: var(--c-cyan-hi);
+  --color-muted: color-mix(in srgb, var(--c-text) 62%, var(--c-void));
+  --color-line: color-mix(in srgb, var(--c-violet) 55%, transparent);
+  --color-line-soft: color-mix(in srgb, var(--c-violet) 26%, transparent);
+  --color-glow: color-mix(in srgb, var(--c-cyan) 45%, transparent);
+  --color-warn: var(--c-magenta);
+
+  --font-display: "Russo One", "Share Tech Mono", system-ui, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* radii — mirrored from the reference structure */
+  --r-banner: 10px;
+  --r-panel: 8px;
+  --r-card: 6px;
+  --r-btn: 4px;
+  --r-chip: 3px;
+
+  /* motion values */
+  --blink: 1.15s;            /* reference: blink 1.15s steps(1) infinite */
+  --dur-fast: 160ms;
+  --dur-mid: 320ms;
+  --dur-row: 420ms;
+  --dur-flash: 900ms;
+  --dur-pulse: 2400ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --stagger: 55ms;
+
+  color-scheme: dark;
+}

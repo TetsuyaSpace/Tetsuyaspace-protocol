@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tetsuya — turn words into space</title>
+  <meta name="description" content="Tetsuya turns words into space. A Solana signal station with a live market board.">
+  <meta property="og:title" content="Tetsuya">
+  <meta property="og:description" content="Turn words into space.">
+  <meta property="og:image" content="assets/og.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/share-tech-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/russo-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <script>document.documentElement.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'js' : 'js intro';</script>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-fx" aria-hidden="true"><i></i><i></i><i></i><b class="grain"></b></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="topbar" id="top">
+    <div class="topbar-in">
+      <div class="top-row">
+        <a class="mark" href="#top" aria-label="Tetsuya home">
+          <img src="brand/logo.png" width="36" height="36" alt="" decoding="async">
+          <span>TETSUYA</span>
+        </a>
+        <div class="socials" id="socials" role="group" aria-label="Social links">
+          <span class="social is-inert" data-social="x" role="img" aria-label="X — not linked yet" aria-disabled="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </span>
+          <span class="social is-inert" data-social="github" role="img" aria-label="GitHub — not linked yet" aria-disabled="true">
+            <svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+          </span>
+        </div>
+      </div>
+      <div class="ca-row" data-gate-exempt>
+        <div class="ca-slot is-inert" id="ca" aria-disabled="true">
+          <span class="ca-label">CONTRACT ADDRESS</span>
+          <span class="ca-value" id="caValue">Awaiting launch. Nothing to copy yet.</span>
+          <span class="ca-act" id="caAct" aria-hidden="true">LOCKED</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app">
+    <section class="banner" id="banner" aria-label="Tetsuya" data-watch>
+      <div class="sky" aria-hidden="true">
+        <div class="mesh"><i></i><i></i><i></i></div>
+        <div class="stars" data-depth="0.15"></div>
+        <div class="moon" data-depth="0.45"><span></span><span></span><span></span><span></span></div>
+        <svg class="city back" data-depth="0.6" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice"><g class="bldg-b">
+          <rect x="30" y="86" width="26" height="74"/><rect x="62" y="62" width="18" height="98"/><rect x="104" y="98" width="34" height="62"/>
+          <rect x="250" y="80" width="22" height="80"/><rect x="278" y="54" width="30" height="106"/><rect x="316" y="94" width="16" height="66"/>
+          <rect x="560" y="88" width="30" height="72"/><rect x="600" y="70" width="18" height="90"/>
+          <rect x="700" y="74" width="24" height="86"/><rect x="730" y="44" width="18" height="116"/><rect x="754" y="86" width="36" height="74"/>
+          <rect x="860" y="96" width="40" height="64"/><rect x="910" y="60" width="16" height="100"/><rect x="934" y="84" width="28" height="76"/>
+          <rect x="1040" y="90" width="22" height="70"/><rect x="1070" y="66" width="14" height="94"/><rect x="1100" y="100" width="36" height="60"/></g></svg>
+        <svg class="city front" data-depth="0.9" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice"><g class="bldg-f">
+          <rect x="0" y="118" width="46" height="42"/><rect x="150" y="108" width="14" height="52"/><rect x="360" y="100" width="20" height="60"/>
+          <rect x="390" y="82" width="12" height="78"/><rect x="430" y="116" width="30" height="44"/><rect x="620" y="104" width="18" height="56"/>
+          <rect x="820" y="112" width="26" height="48"/><rect x="1000" y="108" width="20" height="52"/><rect x="1150" y="112" width="50" height="48"/></g></svg>
+      </div>
+      <div class="brand">
+        <h1 class="logo iw" style="--i:0">TETSUYA</h1>
+        <p class="tagline">SPACEFORM STATION <b>ON AIR</b></p>
+      </div>
+    </section>
+
+    <nav class="nav" aria-label="Sections">
+      <a class="nav-btn active" href="#board"><small>[1]</small>Board</a>
+      <a class="nav-btn" href="#market"><small>[2]</small>Market</a>
+      <a class="nav-btn" href="#features"><small>[3]</small>Features</a>
+      <a class="nav-btn" href="#flow"><small>[4]</small>Flow</a>
+      <a class="nav-btn" href="#token"><small>[5]</small>Token</a>
+      <a class="nav-btn" href="#faq"><small>[6]</small>FAQ</a>
+      <a class="nav-btn" href="#about"><small>[7]</small>About</a>
+      <div class="spacer"></div>
+      <div class="pill" id="statusPill" role="status"><i class="dot"></i><span id="statusText">SOLANA MAINNET · SYNCING</span></div>
+    </nav>
+
+    <section class="studio" id="board">
+      <section class="scope-panel" data-reveal>
+        <h2 class="panel-label">DECK</h2>
+        <div class="screen-wrap brackets" id="screen">
+          <canvas id="field" aria-hidden="true"></canvas>
+          <canvas id="trail" aria-hidden="true"></canvas>
+          <canvas id="beam" aria-hidden="true"></canvas>
+          <div class="hero-layers" aria-hidden="true">
+            <div class="orb" data-depth="0.3"></div>
+            <div class="floor" data-depth="0.5"><i></i><i></i><i></i></div>
+            <img class="figure" data-depth="0.7" src="brand/logo.png" width="720" height="720" alt="" decoding="async">
+          </div>
+          <span class="corner-bl"></span><span class="corner-br"></span>
+          <div class="hud-tl"><span class="lamp on"></span> BEAM</div>
+          <div class="hud-tr">SOLANA · MAINNET</div>
+          <div class="hero-copy">
+            <h2 class="hero-title"><span class="iw" style="--i:1">TURN</span> <span class="iw" style="--i:2">WORDS</span><br><span class="iw" style="--i:3">INTO</span> <span class="iw" style="--i:4">SPACE.</span></h2>
+            <p>Tetsuya sketches language as light and keeps one eye on the chain. Below the deck, a live board tracks what Solana is buzzing about.</p>
+          </div>
+          <div class="hud-bl"><span class="kicker">CABIN CREW</span><strong>Tetsuya</strong></div>
+          <button class="icon-btn stage-btn" id="stageBtn" type="button" aria-label="Open stage" aria-pressed="false">⤢</button>
+        </div>
+        <div class="tiles">
+          <div class="tile spot"><small>CHAIN</small><b>Solana</b></div>
+          <div class="tile spot"><small>FEED</small><b>DexScreener</b></div>
+          <div class="tile spot"><small>BOARD</small><b id="tileRows">10 rows</b></div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="side-card spot" data-reveal>
+          <h2 class="panel-label spread"><span>| BOARDING |</span></h2>
+          <p class="copy">Pick a seat on the market board and watch the numbers breathe. The deck stays on while the contract is still unannounced.</p>
+          <a class="generate" href="#market">▶ OPEN BOARD</a>
+        </section>
+        <section class="side-card spot" data-reveal>
+          <h2 class="panel-label spread"><span>| ROUTE |</span></h2>
+          <div class="field-row"><span>Chain</span><b>Solana</b></div>
+          <div class="field-row"><span>Contract</span><b id="routeCa">Awaiting</b></div>
+          <div class="field-row"><span>Feed</span><b id="routeFeed">Syncing</b></div>
+          <div class="field-row"><span>Rows</span><div class="segs" id="routeSegs" aria-hidden="true"></div></div>
+        </section>
+        <section class="side-card spot" data-reveal>
+          <h2 class="panel-label spread"><span>| DISPLAY |</span><button class="text-btn" id="displayReset" type="button">↻ Reset</button></h2>
+          <div class="field-row"><span>Beam</span><div class="colors" id="swatches" role="radiogroup" aria-label="Beam colour"></div></div>
+          <div class="field-row"><span>Glow</span><div class="slider"><div class="segs" id="glowSegs" aria-hidden="true"></div><input id="glow" type="range" min="0" max="100" value="65" aria-label="Glow"></div></div>
+          <div class="field-row"><span>Trail</span><div class="slider"><div class="segs" id="trailSegs" aria-hidden="true"></div><input id="trailRange" type="range" min="0" max="100" value="28" aria-label="Trail"></div></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="stats" id="stats" data-reveal data-watch aria-label="Live board figures">
+      <div class="stat spot"><small>ROWS LIVE</small><b id="stRows">—</b></div>
+      <div class="stat spot"><small>COMBINED 24H VOLUME</small><b id="stVol">—</b></div>
+      <div class="stat spot"><small>STRONGEST 24H MOVE</small><b id="stMove">—</b><span id="stMoveSym">—</span></div>
+      <div class="stat spot"><small>DEEPEST LIQUIDITY</small><b id="stLiq">—</b><span id="stLiqSym">—</span></div>
+    </section>
+
+    <section class="market panel" id="market" data-reveal>
+      <div class="ticker" id="ticker" aria-label="Live ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+      <div class="lib-head">
+        <h2 class="panel-label">MARKET BOARD</h2>
+        <div class="tabs" id="sortTabs" role="tablist" aria-label="Sort rows">
+          <button class="on" data-sort="boost" type="button">Boost</button>
+          <button data-sort="change" type="button">24h</button>
+          <button data-sort="volume" type="button">Volume</button>
+          <button data-sort="liquidity" type="button">Liquidity</button>
+        </div>
+      </div>
+      <div class="board" id="boardTable">
+        <div class="board-head" aria-hidden="true"><span>#</span><span>Token</span><span>Price</span><span>24h</span><span>Volume</span><span>Liquidity</span></div>
+        <div class="board-own" id="ownRow"></div>
+        <div class="board-rows" id="rows"></div>
+        <p class="board-msg" id="boardMsg" hidden></p>
+      </div>
+    </section>
+
+    <section class="features" id="features" data-watch>
+      <div class="sec-head"><span class="eyebrow">WHAT IT DOES</span><h2 class="sec-title" data-split>Eight small machines, one quiet station</h2></div>
+      <div class="feature-grid">
+        <article class="feature tilt spot gborder" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path class="alt" d="M6 20V11M11 20V5M16 20v-7M21 20V9"/></svg><h3>Live board</h3><p>The most boosted Solana tokens, refreshed each minute while this tab is in front, and left alone when it is not.</p></article>
+        <article class="feature tilt spot" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6 6 1-4.5 4.2L17.7 20 12 16.8 6.3 20l1.2-6.8L3 9l6-1z"/></svg><h3>Row one, reserved</h3><p>The first line of the board belongs to Tetsuya. It holds a place now and fills itself once a contract is stated.</p></article>
+        <article class="feature tilt spot" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-9 6-9 9 0s6 9 9 0"/><path class="alt" d="M3 12c3 9 6 9 9 0s6-9 9 0"/></svg><h3>Spaceforms</h3><p>Looping curves that trace themselves in light. Sort the gallery into orbits, rings and knots.</p></article>
+        <article class="feature tilt spot" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l2-6 4 12 2-6h7"/></svg><h3>Readable motion</h3><p>Figures glide to new values and flash cyan or magenta; a change registers before you read the digits.</p></article>
+        <article class="feature tilt spot" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path class="alt" d="M8 8h8M8 12h8M8 16h5"/></svg><h3>One register</h3><p>The contract, X and GitHub each sit in one record. Unstated means dark: no link, no copy, no guess.</p></article>
+        <article class="feature tilt spot" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13m-4-4 4 4-4 4"/><path class="alt" d="M20 16H7m4-4-4 4 4 4"/></svg><h3>Side-by-side lookups</h3><p>Pair data and coin-page data go out together; a sluggish source cannot hold back its twin.</p></article>
+        <article class="feature tilt spot" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><h3>Quiet mode</h3><p>Prefer less movement? One system setting turns every glow, trail and drift into a still frame.</p></article>
+        <article class="feature tilt spot" data-reveal><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path class="alt" d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><h3>Copy bar</h3><p>The contract bar rides at the top of every screen. One press copies the address and says so.</p></article>
+      </div>
+    </section>
+
+    <section class="flow" id="flow">
+      <div class="sec-head"><span class="eyebrow">HOW IT RUNS</span><h2 class="sec-title" data-split>From feed to row one in four moves</h2></div>
+      <div class="flow-track">
+        <svg class="flow-path" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 30 C 120 0, 200 60, 333 30 S 560 0, 666 30 S 880 60, 1000 30" pathLength="1"/><path class="draw" d="M0 30 C 120 0, 200 60, 333 30 S 560 0, 666 30 S 880 60, 1000 30" pathLength="1"/></svg>
+        <div class="flow-line" aria-hidden="true"><i></i></div>
+        <ol class="steps">
+          <li class="step spot"><span class="node">1</span><h3>Listen</h3><p>The board reads a public feed of boosted Solana tokens and keeps the ten loudest.</p></li>
+          <li class="step spot"><span class="node">2</span><h3>Rank</h3><p>You pick the order: boost, 24 hour move, volume or liquidity. Row one never moves.</p></li>
+          <li class="step spot"><span class="node">3</span><h3>Hold</h3><p>Tetsuya keeps the first row. A placeholder wearing the brand mark stands in until the contract is stated.</p></li>
+          <li class="step spot"><span class="node">4</span><h3>Wake</h3><p>When an address is stated, row one, copy bar and links all light up in unison.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bands" aria-hidden="true" data-watch>
+      <div class="band"><div class="band-track"><span>TURN WORDS INTO SPACE</span><i>✦</i><span>SPACEFORMS</span><i>✦</i><span>LIVE BOARD</span><i>✦</i><span>ROW ONE IS RESERVED</span><i>✦</i><span>TURN WORDS INTO SPACE</span><i>✦</i><span>SPACEFORMS</span><i>✦</i><span>LIVE BOARD</span><i>✦</i><span>ROW ONE IS RESERVED</span><i>✦</i></div></div>
+      <div class="band rev"><div class="band-track"><span>ORBIT</span><i>◆</i><span>RING</span><i>◆</i><span>KNOT</span><i>◆</i><span>STATED OR DARK</span><i>◆</i><span>CABIN CREW ON AIR</span><i>◆</i><span>ORBIT</span><i>◆</i><span>RING</span><i>◆</i><span>KNOT</span><i>◆</i><span>STATED OR DARK</span><i>◆</i><span>CABIN CREW ON AIR</span><i>◆</i></div></div>
+    </section>
+
+    <section class="library panel" id="forms" data-reveal>
+      <div class="lib-head">
+        <h2 class="panel-label">SPACEFORMS</h2>
+        <div class="tabs" id="formTabs">
+          <button class="on" data-filter="all" type="button">All</button>
+          <button data-filter="orbit" type="button">Orbit</button>
+          <button data-filter="ring" type="button">Ring</button>
+          <button data-filter="knot" type="button">Knot</button>
+        </div>
+        <div class="spacer"></div>
+        <button class="icon-btn" id="formPrev" type="button" aria-label="Scroll forms left">‹</button>
+        <button class="icon-btn" id="formNext" type="button" aria-label="Scroll forms right">›</button>
+      </div>
+      <div class="scroller" id="formRow"></div>
+    </section>
+
+    <section class="token" id="token">
+      <div class="sec-head"><span class="eyebrow">TOKEN AND COMMUNITY</span><h2 class="sec-title" data-split>The address goes here, the moment it exists</h2></div>
+      <div class="token-grid">
+        <div class="token-main" data-reveal>
+          <p class="copy">Nothing is announced yet, so the bar below stays locked. When a contract address is stated it appears in full, one press copies it, and row one of the board switches from placeholder to live numbers.</p>
+          <div class="ca-card is-inert" id="caCard" data-gate-exempt aria-disabled="true"><span class="ca-label">CONTRACT ADDRESS</span><span class="ca-value" id="caCardValue">Not announced yet.</span><span class="ca-act" id="caCardAct" aria-hidden="true">LOCKED</span></div>
+        </div>
+        <div class="soc-cards">
+          <div class="soc-card is-inert spot" data-soc="x" data-reveal><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><div><h3>X</h3><p data-soc-text>Not announced yet. This card turns into a link once an address is stated.</p></div></div>
+          <div class="soc-card is-inert spot" data-soc="github" data-reveal><svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><div><h3>GitHub</h3><p data-soc-text>Not announced yet. This card turns into a link once an address is stated.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="sec-head"><span class="eyebrow">QUESTIONS</span><h2 class="sec-title" data-split>Short answers to the obvious questions</h2></div>
+      <div class="faq-list" id="faqList" data-reveal>
+        <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>What is Tetsuya?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><div><p>A Solana signal station. Up top sits a glowing deck that carries the brand; beneath it runs a live market board showing what the chain is chattering about.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>Why does the contract bar look locked?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><div><p>Because no address has been stated. A locked bar cannot be pressed and copies nothing, so no wrong address can be lifted from here.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>Where do the market figures come from?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><div><p>From public DexScreener endpoints, read straight from your browser. If a source stops answering, the board keeps the last good figures and says it is retrying.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>Can I buy or swap from here?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><div><p>No. There is no buy or swap control here. Any trading happens elsewhere and carries real risk; none of it counts as advice.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>Does the page work with less motion?</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-a"><div><p>Yes. If your system asks for reduced motion, every animation, trail and glow stops; still frames take over with all content intact.</p></div></div></div>
+      </div>
+    </section>
+
+    <section class="cta gborder" id="cta" data-reveal data-watch>
+      <div class="cta-orb" data-depth="0.5" aria-hidden="true"></div>
+      <h2 class="cta-title">Row one is saved for Tetsuya.</h2>
+      <p>Open the board, watch the feed breathe, and come back when the address is stated.</p>
+      <div class="cta-btns">
+        <a class="generate magnetic" href="#market">▶ OPEN BOARD</a>
+        <button class="btn magnetic is-inert" id="ctaCopy" type="button" aria-disabled="true" data-gate-exempt>COPY CONTRACT</button>
+      </div>
+    </section>
+
+    <section class="panel about" id="about" data-reveal>
+      <h2 class="panel-label">ABOUT</h2>
+      <h3 class="about-title">One station, two states</h3>
+      <p class="copy">Each fact shown here sits in one register, marked stated, absent or unconfirmed. Until a fact is stated, its slot stays dark and cannot be pressed.</p>
+      <table class="datasheet" id="sheet"></table>
+      <div class="phases">
+        <div class="tile spot"><small>PHASE 1</small><b>Signal</b><span>Deck and live board</span></div>
+        <div class="tile spot"><small>PHASE 2</small><b>Route</b><span>Contract goes public</span></div>
+        <div class="tile spot"><small>PHASE 3</small><b>Orbit</b><span>Generative forms</span></div>
+        <div class="tile spot"><small>PHASE 4</small><b>Dock</b><span>Open tooling</span></div>
+      </div>
+    </section>
+
+    <footer class="foot">TETSUYA · tetsuya.space · Independent project with no ties to the data sources it names. Figures are informational, never advice.</footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="foot">The live board needs JavaScript.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
